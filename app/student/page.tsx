@@ -11,6 +11,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useData } from "@/lib/data-context"
 import { PhotoCapture } from "@/components/photo-capture"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { ThemeToggle } from "@/components/theme-toggle"
 import {
   Bell,
   Search,
@@ -27,7 +29,6 @@ import {
   ChevronDown,
   Camera,
 } from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
 const courseOptions = [
   { value: "B.Tech", label: "Bachelor of Technology (B.Tech)" },
@@ -49,7 +50,6 @@ const courseOptions = [
 export default function Student() {
   const [activeNav, setActiveNav] = useState("student")
   const [searchTerm, setSearchTerm] = useState("")
-  const [isProfileOpen, setIsProfileOpen] = useState(false)
   const { students, addStudent, updateStudent, deleteStudent } = useData()
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
@@ -143,8 +143,8 @@ export default function Student() {
 
   const sidebarItems = [
     { id: "dashboard", label: "Dashboard", icon: BarChart3, href: "/dashboard" },
-    { id: "attendance", label: "Attendance", icon: UserCheck, href: "/attendance" },
-    { id: "absence", label: "Absence", icon: UserX, href: "/attendance" },
+    { id: "attendance", label: "Present", icon: UserCheck, href: "/attendance?tab=attendance" },
+    { id: "absence", label: "Absence", icon: UserX, href: "/attendance?tab=absence" },
     { id: "report", label: "Report", icon: FileText, href: "/report" },
   ]
 
@@ -243,14 +243,46 @@ export default function Student() {
             </div>
 
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="relative">
-                <Bell className="h-5 w-5" />
-                <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-xs p-0 flex items-center justify-center">
-                  1
-                </Badge>
-              </Button>
+              <ThemeToggle />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="relative">
+                    <Bell className="h-5 w-5" />
+                    <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-xs p-0 flex items-center justify-center">
+                      3
+                    </Badge>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80 p-2">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                    <span className="font-semibold text-sm">Notifications</span>
+                    <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
+                  </div>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
+                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
+                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
+                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
 
-              <DropdownMenu open={isProfileOpen} onOpenChange={setIsProfileOpen}>
+              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
                     <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">

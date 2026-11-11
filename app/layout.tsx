@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { DataProvider } from "@/lib/data-context"
+import { ThemeProvider } from "@/components/theme-provider"
 import { Suspense } from "react"
 
 export const metadata: Metadata = {
@@ -19,11 +20,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
-        <DataProvider>
-          <Suspense fallback={null}>{children}</Suspense>
-        </DataProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <DataProvider>
+            <Suspense fallback={null}>{children}</Suspense>
+          </DataProvider>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

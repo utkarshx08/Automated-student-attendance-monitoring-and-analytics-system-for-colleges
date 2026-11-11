@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useData } from "@/lib/data-context"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Label } from "@/components/ui/label"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import LiveVideoFeed from "@/components/live-video-feed"
+import { ThemeToggle } from "@/components/theme-toggle"
 import {
   Calendar,
   Users,
@@ -29,6 +30,10 @@ import {
   User,
   LogOut,
   ChevronDown,
+  Download,
+  FileSpreadsheet,
+  Loader2,
+  RefreshCw,
 } from "lucide-react"
 
 const timeSlots = [
@@ -44,7 +49,6 @@ const timeSlots = [
 const weekDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 export default function ReportPage() {
-  const [isProfileOpen, setIsProfileOpen] = useState(false)
   const {
     students,
     teachers,
@@ -80,6 +84,118 @@ export default function ReportPage() {
     room: "",
     course: "",
   })
+
+  // PDF & Excel Report Generator State
+  const [reportStudent, setReportStudent] = useState("all")
+  const [reportTeacher, setReportTeacher] = useState("all")
+  const [reportSubject, setReportSubject] = useState("all")
+  const [reportCourse, setReportCourse] = useState("all")
+  const [reportSemester, setReportSemester] = useState("all")
+  const [departmentFilter, setDepartmentFilter] = useState("")
+  const [dateFrom, setDateFrom] = useState("")
+  const [dateTo, setDateTo] = useState("")
+  const [monthFilter, setMonthFilter] = useState("")
+
+  const [reportData, setReportData] = useState<{ summary: any; records: any[] } | null>(null)
+  const [isLoadingReport, setIsLoadingReport] = useState(false)
+  const [isDownloadingPDF, setIsDownloadingPDF] = useState(false)
+  const [isDownloadingExcel, setIsDownloadingExcel] = useState(false)
+  const [reportError, setReportError] = useState<string | null>(null)
+
+  const fetchReportData = async () => {
+    setIsLoadingReport(true)
+    setReportError(null)
+    try {
+      const params = new URLSearchParams()
+      if (reportStudent !== "all") params.append("student_id", reportStudent)
+      if (reportTeacher !== "all") params.append("teacher_id", reportTeacher)
+      if (reportSubject !== "all") params.append("subject_id", reportSubject)
+      if (reportCourse !== "all") params.append("course", reportCourse)
+      if (reportSemester !== "all") params.append("semester", reportSemester)
+      if (departmentFilter.trim()) params.append("department", departmentFilter.trim())
+      if (dateFrom) params.append("date_from", dateFrom)
+      if (dateTo) params.append("date_to", dateTo)
+      if (monthFilter) params.append("month", monthFilter)
+
+      const res = await fetch(`http://127.0.0.1:8000/api/reports/attendance?${params.toString()}`)
+      if (!res.ok) throw new Error("Failed to fetch report data from backend")
+      const data = await res.json()
+      setReportData(data)
+    } catch (err: any) {
+      console.error(err)
+      setReportError(err.message || "Failed to load database report")
+    } finally {
+      setIsLoadingReport(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchReportData()
+  }, [reportStudent, reportTeacher, reportSubject, reportCourse, reportSemester, dateFrom, dateTo, monthFilter])
+
+  const handleDownloadPDF = async () => {
+    setIsDownloadingPDF(true)
+    try {
+      const params = new URLSearchParams()
+      if (reportStudent !== "all") params.append("student_id", reportStudent)
+      if (reportTeacher !== "all") params.append("teacher_id", reportTeacher)
+      if (reportSubject !== "all") params.append("subject_id", reportSubject)
+      if (reportCourse !== "all") params.append("course", reportCourse)
+      if (reportSemester !== "all") params.append("semester", reportSemester)
+      if (departmentFilter.trim()) params.append("department", departmentFilter.trim())
+      if (dateFrom) params.append("date_from", dateFrom)
+      if (dateTo) params.append("date_to", dateTo)
+      if (monthFilter) params.append("month", monthFilter)
+
+      const res = await fetch(`http://127.0.0.1:8000/api/reports/attendance/pdf?${params.toString()}`)
+      if (!res.ok) throw new Error("Failed to generate PDF report")
+      const blob = await res.blob()
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = `attendance_report_${new Date().toISOString().split("T")[0]}.pdf`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    } catch (err: any) {
+      alert("Error downloading PDF: " + err.message)
+    } finally {
+      setIsDownloadingPDF(false)
+    }
+  }
+
+  const handleDownloadExcel = async () => {
+    setIsDownloadingExcel(true)
+    try {
+      const params = new URLSearchParams()
+      if (reportStudent !== "all") params.append("student_id", reportStudent)
+      if (reportTeacher !== "all") params.append("teacher_id", reportTeacher)
+      if (reportSubject !== "all") params.append("subject_id", reportSubject)
+      if (reportCourse !== "all") params.append("course", reportCourse)
+      if (reportSemester !== "all") params.append("semester", reportSemester)
+      if (departmentFilter.trim()) params.append("department", departmentFilter.trim())
+      if (dateFrom) params.append("date_from", dateFrom)
+      if (dateTo) params.append("date_to", dateTo)
+      if (monthFilter) params.append("month", monthFilter)
+
+      const res = await fetch(`http://127.0.0.1:8000/api/reports/attendance/excel?${params.toString()}`)
+      if (!res.ok) throw new Error("Failed to generate Excel report")
+      const blob = await res.blob()
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = `attendance_report_${new Date().toISOString().split("T")[0]}.xlsx`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    } catch (err: any) {
+      alert("Error downloading Excel: " + err.message)
+    } finally {
+      setIsDownloadingExcel(false)
+    }
+  }
 
   const courses = [...new Set(subjects.map((s) => s.course))]
 
@@ -216,8 +332,8 @@ export default function ReportPage() {
 
   const sidebarItems = [
     { id: "dashboard", label: "Dashboard", icon: BarChart3, href: "/dashboard" },
-    { id: "attendance", label: "Attendance", icon: UserCheck, href: "/attendance" },
-    { id: "absence", label: "Absence", icon: UserX, href: "/attendance" },
+    { id: "attendance", label: "Present", icon: UserCheck, href: "/attendance?tab=attendance" },
+    { id: "absence", label: "Absence", icon: UserX, href: "/attendance?tab=absence" },
     { id: "report", label: "Report", icon: FileText, href: "/report" },
   ]
 
@@ -300,14 +416,46 @@ export default function ReportPage() {
               <p className="text-sm text-gray-500">Manage / Report</p>
             </div>
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="relative">
-                <Bell className="h-5 w-5" />
-                <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-xs p-0 flex items-center justify-center">
-                  1
-                </Badge>
-              </Button>
+              <ThemeToggle />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="relative">
+                    <Bell className="h-5 w-5" />
+                    <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-xs p-0 flex items-center justify-center">
+                      3
+                    </Badge>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80 p-2">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                    <span className="font-semibold text-sm">Notifications</span>
+                    <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
+                  </div>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
+                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
+                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
+                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
 
-              <DropdownMenu open={isProfileOpen} onOpenChange={setIsProfileOpen}>
+              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
                     <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
@@ -329,12 +477,317 @@ export default function ReportPage() {
         </header>
 
         <main className="flex-1 overflow-auto p-6">
-          <Tabs defaultValue="timetable" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3">
+          <Tabs defaultValue="exports" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="exports">PDF & Excel Reports</TabsTrigger>
               <TabsTrigger value="timetable">Class Timetable</TabsTrigger>
               <TabsTrigger value="statistics">Statistics</TabsTrigger>
               <TabsTrigger value="summary">Summary Report</TabsTrigger>
             </TabsList>
+
+            <TabsContent value="exports" className="space-y-6">
+              {/* Report Filters Card */}
+              <Card>
+                <CardHeader>
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                      <CardTitle className="flex items-center gap-2 text-xl font-bold text-slate-800">
+                        <FileText className="w-5 h-5 text-blue-600" />
+                        Generate PDF & Excel Reports
+                      </CardTitle>
+                      <CardDescription>
+                        Filter attendance records from MySQL database and export clean PDF & Excel reports.
+                      </CardDescription>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Button
+                        onClick={handleDownloadPDF}
+                        disabled={isDownloadingPDF || isLoadingReport}
+                        className="bg-red-600 hover:bg-red-700 text-white font-medium flex items-center gap-2"
+                      >
+                        {isDownloadingPDF ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Download className="w-4 h-4" />
+                        )}
+                        Download PDF
+                      </Button>
+
+                      <Button
+                        onClick={handleDownloadExcel}
+                        disabled={isDownloadingExcel || isLoadingReport}
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium flex items-center gap-2"
+                      >
+                        {isDownloadingExcel ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <FileSpreadsheet className="w-4 h-4" />
+                        )}
+                        Download Excel
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+                    {/* Student Filter */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Student</label>
+                      <Select value={reportStudent} onValueChange={setReportStudent}>
+                        <SelectTrigger className="h-9 text-xs">
+                          <SelectValue placeholder="All Students" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Students</SelectItem>
+                          {students.map((s) => (
+                            <SelectItem key={s.id} value={s.id.toString()}>
+                              {s.name} ({s.course})
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Teacher Filter */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Teacher</label>
+                      <Select value={reportTeacher} onValueChange={setReportTeacher}>
+                        <SelectTrigger className="h-9 text-xs">
+                          <SelectValue placeholder="All Teachers" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Teachers</SelectItem>
+                          {teachers.map((t) => (
+                            <SelectItem key={t.id} value={t.id.toString()}>
+                              {t.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Subject Filter */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Subject</label>
+                      <Select value={reportSubject} onValueChange={setReportSubject}>
+                        <SelectTrigger className="h-9 text-xs">
+                          <SelectValue placeholder="All Subjects" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Subjects</SelectItem>
+                          {subjects.map((sub) => (
+                            <SelectItem key={sub.id} value={sub.id.toString()}>
+                              {sub.name} ({sub.code})
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Class / Course Filter */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Class / Section</label>
+                      <Select value={reportCourse} onValueChange={setReportCourse}>
+                        <SelectTrigger className="h-9 text-xs">
+                          <SelectValue placeholder="All Classes" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Classes</SelectItem>
+                          {courses.map((c) => (
+                            <SelectItem key={c} value={c}>
+                              {c}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Semester Filter */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Semester</label>
+                      <Select value={reportSemester} onValueChange={setReportSemester}>
+                        <SelectTrigger className="h-9 text-xs">
+                          <SelectValue placeholder="All Semesters" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Semesters</SelectItem>
+                          <SelectItem value="First">First Semester</SelectItem>
+                          <SelectItem value="Second">Second Semester</SelectItem>
+                          <SelectItem value="Third">Third Semester</SelectItem>
+                          <SelectItem value="Fourth">Fourth Semester</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Date From */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Date From</label>
+                      <Input
+                        type="date"
+                        value={dateFrom}
+                        onChange={(e) => setDateFrom(e.target.value)}
+                        className="h-9 text-xs"
+                      />
+                    </div>
+
+                    {/* Date To */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Date To</label>
+                      <Input
+                        type="date"
+                        value={dateTo}
+                        onChange={(e) => setDateTo(e.target.value)}
+                        className="h-9 text-xs"
+                      />
+                    </div>
+
+                    {/* Month Filter */}
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 mb-1 block">Month (YYYY-MM)</label>
+                      <Input
+                        type="month"
+                        value={monthFilter}
+                        onChange={(e) => setMonthFilter(e.target.value)}
+                        className="h-9 text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Reset Filters & Refresh */}
+                  <div className="flex justify-end gap-3 pt-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-xs text-slate-500"
+                      onClick={() => {
+                        setReportStudent("all")
+                        setReportTeacher("all")
+                        setReportSubject("all")
+                        setReportCourse("all")
+                        setReportSemester("all")
+                        setDepartmentFilter("")
+                        setDateFrom("")
+                        setDateTo("")
+                        setMonthFilter("")
+                      }}
+                    >
+                      Clear Filters
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-xs flex items-center gap-1.5"
+                      onClick={fetchReportData}
+                      disabled={isLoadingReport}
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReport ? "animate-spin" : ""}`} />
+                      Refresh Data
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Data Preview & Summary */}
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg font-bold">Report Summary & Records</CardTitle>
+                  <CardDescription>Real-time database query output</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {isLoadingReport ? (
+                    <div className="flex flex-col items-center justify-center py-12 gap-2">
+                      <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+                      <p className="text-sm text-slate-500">Querying database records...</p>
+                    </div>
+                  ) : reportError ? (
+                    <div className="p-4 bg-rose-50 text-rose-700 rounded-lg text-sm border border-rose-200">
+                      {reportError}
+                    </div>
+                  ) : reportData ? (
+                    <div className="space-y-6">
+                      {/* Summary Cards */}
+                      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <div className="bg-slate-50 border p-3 rounded-lg text-center">
+                          <p className="text-xs text-slate-500 font-medium">Total Classes</p>
+                          <p className="text-xl font-bold text-slate-900">{reportData.summary.total_classes}</p>
+                        </div>
+                        <div className="bg-emerald-50 border border-emerald-100 p-3 rounded-lg text-center">
+                          <p className="text-xs text-emerald-600 font-medium">Present</p>
+                          <p className="text-xl font-bold text-emerald-600">{reportData.summary.present}</p>
+                        </div>
+                        <div className="bg-rose-50 border border-rose-100 p-3 rounded-lg text-center">
+                          <p className="text-xs text-rose-600 font-medium">Absent</p>
+                          <p className="text-xl font-bold text-rose-600">{reportData.summary.absent}</p>
+                        </div>
+                        <div className="bg-amber-50 border border-amber-100 p-3 rounded-lg text-center">
+                          <p className="text-xs text-amber-600 font-medium">Late</p>
+                          <p className="text-xl font-bold text-amber-600">{reportData.summary.late}</p>
+                        </div>
+                        <div className="bg-blue-50 border border-blue-100 p-3 rounded-lg text-center">
+                          <p className="text-xs text-blue-600 font-medium">Attendance %</p>
+                          <p className="text-xl font-bold text-blue-600">{reportData.summary.attendance_percentage}%</p>
+                        </div>
+                      </div>
+
+                      {/* Records Table */}
+                      <div className="overflow-x-auto border rounded-lg">
+                        <table className="w-full text-xs text-left border-collapse">
+                          <thead className="bg-slate-100 text-slate-700 font-semibold border-b">
+                            <tr>
+                              <th className="p-3">Date</th>
+                              <th className="p-3">Student ID</th>
+                              <th className="p-3">Student Name</th>
+                              <th className="p-3">Subject</th>
+                              <th className="p-3">Status</th>
+                              <th className="p-3">Time Slot</th>
+                              <th className="p-3">Teacher</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y">
+                            {reportData.records.length > 0 ? (
+                              reportData.records.map((r, idx) => (
+                                <tr key={r.id || idx} className="hover:bg-slate-50">
+                                  <td className="p-3 font-medium text-slate-900">{r.date}</td>
+                                  <td className="p-3">{r.student_id}</td>
+                                  <td className="p-3 font-medium">{r.student_name}</td>
+                                  <td className="p-3">{r.subject_name} ({r.subject_code})</td>
+                                  <td className="p-3">
+                                    <Badge
+                                      variant={
+                                        r.status?.toLowerCase() === "present"
+                                          ? "default"
+                                          : r.status?.toLowerCase() === "absent"
+                                          ? "destructive"
+                                          : "outline"
+                                      }
+                                      className={
+                                        r.status?.toLowerCase() === "present"
+                                          ? "bg-emerald-500 hover:bg-emerald-600 text-white"
+                                          : ""
+                                      }
+                                    >
+                                      {r.status}
+                                    </Badge>
+                                  </td>
+                                  <td className="p-3">{r.class_time}</td>
+                                  <td className="p-3">{r.teacher_name || "-"}</td>
+                                </tr>
+                              ))
+                            ) : (
+                              <tr>
+                                <td colSpan={7} className="p-6 text-center text-slate-400 italic">
+                                  No attendance records found matching the selected filters.
+                                </td>
+                              </tr>
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ) : null}
+                </CardContent>
+              </Card>
+            </TabsContent>
 
             <TabsContent value="timetable" className="space-y-6">
               <Card>

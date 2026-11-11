@@ -21,6 +21,7 @@ import {
   ChevronDown,
 } from "lucide-react"
 import { useData } from "@/lib/data-context"
+import { ThemeToggle } from "@/components/theme-toggle"
 import {
   BarChart,
   Bar,
@@ -39,8 +40,13 @@ import {
 const sections = ["A", "B", "C", "D"]
 
 export default function AttendancePage() {
-  const [activeNav, setActiveNav] = useState("attendance")
-  const [isProfileOpen, setIsProfileOpen] = useState(false)
+  const [activeNav, setActiveNav] = useState(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search)
+      return params.get("tab") || "attendance"
+    }
+    return "attendance"
+  })
   const { students, subjects, seedPatternedAttendance } = useData()
   const { attendance, timetable } = useData()
 
@@ -153,10 +159,102 @@ export default function AttendancePage() {
     return { suggestions, forecasts }
   }
 
+  // --- Presence helpers ---
+  const getPresenceByDay = () => {
+    // returns array of { day: 'Monday', present: N }
+    const byDay: Record<string, number> = {}
+    attendance.forEach((rec) => {
+      if (rec.status === "present") {
+        const tt = timetable.find((t) => t.id === rec.timetableEntryId)
+        const day = tt ? tt.day : new Date(rec.date).toLocaleDateString(undefined, { weekday: "long" })
+        byDay[day] = (byDay[day] || 0) + 1
+      }
+    })
+    return Object.keys(byDay).map((d) => ({ day: d, present: byDay[d] }))
+  }
+
+  const getPresenceBySubject = () => {
+    const bySub: Record<string, number> = {}
+    attendance.forEach((rec) => {
+      if (rec.status === "present") {
+        const subject = subjects.find((s) => s.id === rec.subjectId)
+        const name = subject ? subject.name : `Subject ${rec.subjectId}`
+        bySub[name] = (bySub[name] || 0) + 1
+      }
+    })
+    return Object.keys(bySub).map((k) => ({ subject: k, present: bySub[k] }))
+  }
+
+  const getPresenceByTime = () => {
+    const byTime: Record<string, number> = {}
+    attendance.forEach((rec) => {
+      if (rec.status === "present") {
+        const tt = timetable.find((t) => t.id === rec.timetableEntryId)
+        const slot = tt ? tt.timeSlot : "Unknown"
+        byTime[slot] = (byTime[slot] || 0) + 1
+      }
+    })
+    return Object.keys(byTime).map((k) => ({ time: k, present: byTime[k] }))
+  }
+
+  const predictNextNDaysPresence = (n = 7) => {
+    const map: Record<string, number> = {}
+    attendance.forEach((rec) => {
+      if (rec.status === "present") {
+        map[rec.date] = (map[rec.date] || 0) + 1
+      }
+    })
+    const dates = Object.keys(map).sort()
+    if (dates.length < 2) return []
+    const xs = dates.map((_, i) => i)
+    const ys = dates.map((d) => map[d])
+    const xMean = xs.reduce((a, b) => a + b, 0) / xs.length
+    const yMean = ys.reduce((a, b) => a + b, 0) / ys.length
+    let num = 0
+    let den = 0
+    for (let i = 0; i < xs.length; i++) {
+      num += (xs[i] - xMean) * (ys[i] - yMean)
+      den += (xs[i] - xMean) ** 2
+    }
+    const slope = den === 0 ? 0 : num / den
+    const intercept = yMean - slope * xMean
+
+    const forecasts: { date: string; predictedPresent: number }[] = []
+    const lastIndex = xs[xs.length - 1]
+    const lastDate = new Date(dates[dates.length - 1])
+    for (let i = 1; i <= n; i++) {
+      const idx = lastIndex + i
+      const pred = Math.max(0, Math.round(intercept + slope * idx))
+      const d = new Date(lastDate)
+      d.setDate(lastDate.getDate() + i)
+      forecasts.push({ date: d.toISOString().split("T")[0], predictedPresent: pred })
+    }
+    return forecasts
+  }
+
+  const prescriptiveSuggestionsPresence = () => {
+    const bySub = getPresenceBySubject().sort((a, b) => b.present - a.present)
+    const topSubject = bySub[0]
+    const byDay = getPresenceByDay().sort((a, b) => b.present - a.present)
+    const topDay = byDay[0]
+    const suggestions: string[] = []
+    if (topSubject && topSubject.present > 0) {
+      suggestions.push(`Excellent presence in ${topSubject.subject}. Commend the teacher and students for high engagement.`)
+    }
+    if (topDay && topDay.present > 0) {
+      suggestions.push(`High attendance is observed on ${topDay.day}. Schedule key assessments or collaborative work on this day.`)
+    }
+    const forecasts = predictNextNDaysPresence(7)
+    const rising = forecasts.length > 0 && forecasts[forecasts.length - 1].predictedPresent > (attendance.filter(r=>r.status==="present").length / Math.max(1, new Set(attendance.map(a=>a.date)).size))
+    if (rising) suggestions.push("Projected rise in student presence next week. Maintain momentum and plan interactive sessions.")
+    if (suggestions.length === 0) suggestions.push("No strong presence patterns detected. Continue monitoring.")
+    return { suggestions, forecasts }
+  }
+
   const sidebarItems = [
     { id: "dashboard", label: "Dashboard", icon: BarChart3, href: "/dashboard" },
-    { id: "attendance", label: "Attendance", icon: UserCheck, href: "/attendance" },
-    { id: "absence", label: "Absence", icon: UserX, href: "/attendance" },
+    { id: "attendance", label: "Present", icon: UserCheck, href: "/attendance?tab=attendance" },
+    { id: "absence", label: "Absence", icon: UserX, href: "/attendance?tab=absence" },
     { id: "report", label: "Report", icon: FileText, href: "/report" },
   ]
 
@@ -168,7 +266,13 @@ export default function AttendancePage() {
 
   const handleNavigation = (item: any) => {
     if (item.href) {
-      window.location.href = item.href
+      if (item.href.startsWith("/attendance") && typeof window !== "undefined" && window.location.pathname === "/attendance") {
+        setActiveNav(item.id)
+        const newUrl = `${window.location.pathname}?tab=${item.id}`
+        window.history.pushState({ path: newUrl }, "", newUrl)
+      } else {
+        window.location.href = item.href
+      }
     } else {
       setActiveNav(item.id)
     }
@@ -260,14 +364,46 @@ export default function AttendancePage() {
             </div>
 
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="relative">
-                <Bell className="h-5 w-5" />
-                <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-xs p-0 flex items-center justify-center">
-                  1
-                </Badge>
-              </Button>
+              <ThemeToggle />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="relative">
+                    <Bell className="h-5 w-5" />
+                    <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-xs p-0 flex items-center justify-center">
+                      3
+                    </Badge>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80 p-2">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                    <span className="font-semibold text-sm">Notifications</span>
+                    <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
+                  </div>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
+                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
+                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
+                    <div className="flex justify-between w-full">
+                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
+                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                    </div>
+                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
 
-              <DropdownMenu open={isProfileOpen} onOpenChange={setIsProfileOpen}>
+              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
                     <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
@@ -291,10 +427,12 @@ export default function AttendancePage() {
         {/* Page Content */}
         <main className="flex-1 p-6">
           <div className="mb-6">
-            <h2 className="text-3xl font-bold text-blue-600 mb-2">Attendance</h2>
+            <h2 className="text-3xl font-bold text-blue-600 mb-2">
+              {activeNav === "absence" ? "Absence Analysis" : "Attendance Analysis"}
+            </h2>
             <div className="text-sm text-gray-500">
               <span>Track</span> <span className="mx-2">/</span> <span>Attendance</span> <span className="mx-2">/</span>{" "}
-              <span>Attendance sheet</span>
+              <span>{activeNav === "absence" ? "Absence sheet" : "Attendance sheet"}</span>
             </div>
           </div>
 
@@ -411,88 +549,172 @@ export default function AttendancePage() {
             </CardContent>
           </Card>
 
-          {/* Absence Analytics */}
-          <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card className="bg-white">
-              <CardHeader>
-                <CardTitle>Absence by Day</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div style={{ width: "100%", height: 240 }}>
-                  <ResponsiveContainer>
-                    <BarChart data={getAbsenceByDay()}>
-                      <XAxis dataKey="day" />
-                      <YAxis />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="absent" fill="#ff7f7f" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
+          {/* Analytics Sections */}
+          {activeNav === "absence" ? (
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Absence by Day</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <BarChart data={getAbsenceByDay()}>
+                        <XAxis dataKey="day" />
+                        <YAxis />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="absent" fill="#ff7f7f" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
 
-            <Card className="bg-white">
-              <CardHeader>
-                <CardTitle>Absence by Subject (Top)</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div style={{ width: "100%", height: 240 }}>
-                  <ResponsiveContainer>
-                    <PieChart>
-                      <Pie data={getAbsenceBySubject()} dataKey="absent" nameKey="subject" outerRadius={80} label>
-                        {getAbsenceBySubject().map((entry, idx) => (
-                          <Cell key={`cell-${idx}`} fill={colors[idx % colors.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Absence by Subject (Top)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <PieChart>
+                        <Pie data={getAbsenceBySubject()} dataKey="absent" nameKey="subject" outerRadius={80} label>
+                          {getAbsenceBySubject().map((entry, idx) => (
+                            <Cell key={`cell-${idx}`} fill={colors[idx % colors.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
 
-            <Card className="bg-white">
-              <CardHeader>
-                <CardTitle>Absence by Time-slot</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div style={{ width: "100%", height: 240 }}>
-                  <ResponsiveContainer>
-                    <BarChart data={getAbsenceByTime()}>
-                      <XAxis dataKey="time" />
-                      <YAxis />
-                      <Tooltip />
-                      <Bar dataKey="absent" fill="#8884d8" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Absence by Time-slot</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <BarChart data={getAbsenceByTime()}>
+                        <XAxis dataKey="time" />
+                        <YAxis />
+                        <Tooltip />
+                        <Bar dataKey="absent" fill="#8884d8" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
 
-            <Card className="bg-white">
-              <CardHeader>
-                <CardTitle>Forecast: Next 7 days absence</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div style={{ width: "100%", height: 240 }}>
-                  <ResponsiveContainer>
-                    <LineChart data={prescriptiveSuggestions().forecasts}>
-                      <XAxis dataKey="date" />
-                      <YAxis />
-                      <Tooltip />
-                      <Line type="monotone" dataKey="predictedAbsent" stroke="#ff7300" />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
-                <div className="mt-4 text-sm text-gray-700">
-                  {prescriptiveSuggestions().suggestions.map((s, i) => (
-                    <div key={i} className="mb-2">• {s}</div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Forecast: Next 7 days absence</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <LineChart data={prescriptiveSuggestions().forecasts}>
+                        <XAxis dataKey="date" />
+                        <YAxis />
+                        <Tooltip />
+                        <Line type="monotone" dataKey="predictedAbsent" stroke="#ff7300" />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="mt-4 text-sm text-gray-700">
+                    {prescriptiveSuggestions().suggestions.map((s, i) => (
+                      <div key={i} className="mb-2">• {s}</div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          ) : (
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Presence by Day</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <BarChart data={getPresenceByDay()}>
+                        <XAxis dataKey="day" />
+                        <YAxis />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="present" fill="#82ca9d" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Presence by Subject (Top)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <PieChart>
+                        <Pie data={getPresenceBySubject()} dataKey="present" nameKey="subject" outerRadius={80} label>
+                          {getPresenceBySubject().map((entry, idx) => (
+                            <Cell key={`cell-${idx}`} fill={colors[idx % colors.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Presence by Time-slot</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <BarChart data={getPresenceByTime()}>
+                        <XAxis dataKey="time" />
+                        <YAxis />
+                        <Tooltip />
+                        <Bar dataKey="present" fill="#4f46e5" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle>Forecast: Next 7 days presence</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div style={{ width: "100%", height: 240 }}>
+                    <ResponsiveContainer>
+                      <LineChart data={prescriptiveSuggestionsPresence().forecasts}>
+                        <XAxis dataKey="date" />
+                        <YAxis />
+                        <Tooltip />
+                        <Line type="monotone" dataKey="predictedPresent" stroke="#22c55e" />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="mt-4 text-sm text-gray-700">
+                    {prescriptiveSuggestionsPresence().suggestions.map((s, i) => (
+                      <div key={i} className="mb-2">• {s}</div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </main>
       </div>
     </div>

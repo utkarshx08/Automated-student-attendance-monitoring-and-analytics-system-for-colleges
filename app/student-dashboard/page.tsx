@@ -144,7 +144,9 @@ export default function StudentDashboard() {
               </Badge>
             </div>
 
-            <DropdownMenu>
+            <div className="flex items-center space-x-4">
+              <ThemeToggle />
+              <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-100">
                   <Avatar className="h-8 w-8">
@@ -166,6 +168,7 @@ export default function StudentDashboard() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            </div>
           </div>
         </div>
       </div>
