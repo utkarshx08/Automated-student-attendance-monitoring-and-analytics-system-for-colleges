@@ -200,15 +200,15 @@ export default function LiveVideoFeed({
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Camera Feed */}
-          <div className="relative bg-gray-100 rounded-lg overflow-hidden">
+          <div className="relative bg-muted rounded-lg overflow-hidden">
             <video ref={videoRef} className="w-full h-80 object-cover" autoPlay muted playsInline />
             <canvas ref={canvasRef} className="hidden" />
 
             {!isActive && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gray-200">
+              <div className="absolute inset-0 flex items-center justify-center bg-muted">
                 <div className="text-center">
-                  <Camera className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                  <p className="text-gray-600 mb-4">Camera not active</p>
+                  <Camera className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+                  <p className="text-muted-foreground mb-4">Camera not active</p>
                   <Button onClick={startCamera} size="lg">
                     <Camera className="h-5 w-5 mr-2" />
                     Start Camera
@@ -272,7 +272,9 @@ export default function LiveVideoFeed({
           {recognitionResult && (
             <div
               className={`p-4 rounded-lg text-center font-medium ${
-                isSuccess ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+                isSuccess
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  : "bg-red-500/15 text-red-700 dark:text-red-300"
               }`}
             >
               {recognitionResult}
@@ -281,28 +283,28 @@ export default function LiveVideoFeed({
 
           {/* Statistics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div className="p-3 bg-gray-50 rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">{enrolledStudents.length}</div>
-              <div className="text-sm text-gray-600">Total Students</div>
+            <div className="p-3 bg-muted/60 rounded-lg">
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{enrolledStudents.length}</div>
+              <div className="text-sm text-muted-foreground">Total Students</div>
             </div>
-            <div className="p-3 bg-gray-50 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">{studentsWithFaceData.length}</div>
-              <div className="text-sm text-gray-600">With Face Data</div>
+            <div className="p-3 bg-muted/60 rounded-lg">
+              <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{studentsWithFaceData.length}</div>
+              <div className="text-sm text-muted-foreground">With Face Data</div>
             </div>
-            <div className="p-3 bg-gray-50 rounded-lg">
-              <div className="text-2xl font-bold text-purple-600">{recognizedStudents.size}</div>
-              <div className="text-sm text-gray-600">Recognized</div>
+            <div className="p-3 bg-muted/60 rounded-lg">
+              <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">{recognizedStudents.size}</div>
+              <div className="text-sm text-muted-foreground">Recognized</div>
             </div>
-            <div className="p-3 bg-gray-50 rounded-lg">
-              <div className="text-2xl font-bold text-orange-600">
+            <div className="p-3 bg-muted/60 rounded-lg">
+              <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
                 {enrolledStudents.length - recognizedStudents.size}
               </div>
-              <div className="text-sm text-gray-600">Remaining</div>
+              <div className="text-sm text-muted-foreground">Remaining</div>
             </div>
           </div>
 
           {/* Instructions */}
-          <div className="text-sm text-gray-600 space-y-2">
+          <div className="text-sm text-muted-foreground space-y-2">
             <div className="flex items-start space-x-2">
               <AlertCircle className="h-4 w-4 mt-0.5 text-blue-500" />
               <div>

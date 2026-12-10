@@ -193,15 +193,15 @@ export default function Subject() {
   const selectedSubject = subjects.find((s) => s.id === selectedSubjectId)
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      <div className="w-64 bg-white shadow-sm border-r">
+    <div className="min-h-screen bg-background text-foreground flex">
+      <div className="w-64 bg-sidebar text-sidebar-foreground shadow-sm border-r border-sidebar-border">
         <div className="p-6">
-          <h1 className="text-2xl font-bold text-gray-900">Attendify</h1>
+          <h1 className="text-2xl font-bold text-foreground">Attendify</h1>
         </div>
 
         <nav className="px-4 space-y-1">
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">ANALYSE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">ANALYSE</p>
             {sidebarItems.map((item) => {
               const Icon = item.icon
               return (
@@ -210,8 +210,8 @@ export default function Subject() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeNav === item.id
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -222,7 +222,7 @@ export default function Subject() {
           </div>
 
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">MANAGE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">MANAGE</p>
             {manageItems.map((item) => {
               const Icon = item.icon
               return (
@@ -231,8 +231,8 @@ export default function Subject() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeNav === item.id
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -243,10 +243,10 @@ export default function Subject() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
             <button
               onClick={handleLogout}
-              className="w-full flex items-center px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors"
+              className="w-full flex items-center px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
             >
               <LogOut className="mr-3 h-5 w-5" />
               Logout
@@ -256,12 +256,12 @@ export default function Subject() {
       </div>
 
       <div className="flex-1 flex flex-col">
-        <header className="bg-white shadow-sm border-b px-6 py-4">
+        <header className="bg-card text-card-foreground shadow-sm border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input placeholder="Search" className="pl-10 w-80 bg-gray-50 border-gray-200" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                <Input placeholder="Search" className="pl-10 w-80 bg-muted/60 border-border" />
               </div>
             </div>
 
@@ -277,42 +277,42 @@ export default function Subject() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-80 p-2">
-                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-border mb-1">
                     <span className="font-semibold text-sm">Notifications</span>
                     <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
                   </div>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
-                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">New teacher created</span>
+                      <span className="text-[10px] text-muted-foreground">32 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                    <span className="text-xs text-muted-foreground font-normal">A new teacher account was successfully registered.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
-                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">Student attendance updated</span>
+                      <span className="text-[10px] text-muted-foreground">56 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Attendance records for BIT class have been updated.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
-                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                      <span className="text-xs font-semibold text-foreground">Absence processed</span>
+                      <span className="text-[10px] text-muted-foreground">2 hrs ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Substitute teacher auto-assigned for Leave Request.</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
-                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-gray-600" />
+                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-muted/50">
+                    <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-muted-foreground" />
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Peterpan</span>
-                    <ChevronDown className="h-4 w-4 text-gray-500" />
+                    <span className="text-sm font-medium text-foreground">Peterpan</span>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
@@ -330,7 +330,7 @@ export default function Subject() {
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-3xl font-bold text-blue-600 mb-2">Subject</h2>
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-muted-foreground">
                 <span>Manage</span> <span className="mx-2">/</span> <span>Subject</span>
                 {(isModalOpen || isEditModalOpen) && (
                   <>
@@ -351,15 +351,15 @@ export default function Subject() {
             </Button>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border">
+          <div className="bg-card rounded-lg shadow-sm border">
             <div className="p-6 border-b">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">Current Subjects</h3>
+                <h3 className="text-lg font-semibold text-foreground">Current Subjects</h3>
                 <div className="flex items-center space-x-4">
                   <select
                     value={selectedCourse}
                     onChange={(e) => setSelectedCourse(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="px-3 py-2 border border-border bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring text-sm"
                   >
                     {courses.map((course) => (
                       <option key={course} value={course}>
@@ -368,12 +368,12 @@ export default function Subject() {
                     ))}
                   </select>
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                     <Input
                       placeholder="Search..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 w-64 bg-gray-50 border-gray-200"
+                      className="pl-10 w-64 bg-muted/60 border-border"
                     />
                   </div>
                 </div>
@@ -382,52 +382,52 @@ export default function Subject() {
 
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-50 border-b">
+                <thead className="bg-muted/60 border-b">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       #
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       Subject name
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       Course
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       Enrolled Students
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       Assigned Teacher
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       Action
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-card divide-y divide-gray-200">
                   {filteredSubjects.map((subject, index) => (
-                    <tr key={subject.id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{index + 1}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{subject.name}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{subject.course}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <tr key={subject.id} className="hover:bg-muted/50">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">{index + 1}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">{subject.name}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">{subject.course}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                         {(() => {
                           const enrolled = getEnrolledStudents(subject.id)
                           const count = enrolled.length
                           return (
-                            <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                            <Badge variant="secondary" className="bg-blue-500/100/15 text-blue-700 dark:text-blue-300">
                               {count} student{count !== 1 ? "s" : ""}
                             </Badge>
                           )
                         })()}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{subject.teacher}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">{subject.teacher}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                         <div className="flex items-center space-x-2">
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 hover:bg-green-50"
+                            className="h-8 w-8 p-0 hover:bg-emerald-500/10"
                             onClick={() => handleEnrollment(subject.id)}
                             title="Manage Enrollment"
                           >
@@ -436,7 +436,7 @@ export default function Subject() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 hover:bg-blue-50"
+                            className="h-8 w-8 p-0 hover:bg-blue-500/10"
                             onClick={() => handleEdit(subject)}
                           >
                             <Edit className="h-4 w-4 text-blue-600" />
@@ -444,7 +444,7 @@ export default function Subject() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 hover:bg-red-50"
+                            className="h-8 w-8 p-0 hover:bg-red-500/10"
                             onClick={() => handleDelete(subject.id)}
                           >
                             <Trash2 className="h-4 w-4 text-red-600" />
@@ -463,13 +463,13 @@ export default function Subject() {
       <Dialog open={isEnrollmentModalOpen} onOpenChange={closeEnrollmentModal}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-gray-900">
+            <DialogTitle className="text-lg font-semibold text-foreground">
               Enroll Students - {selectedSubject?.name}
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="text-sm text-gray-600 mb-4">
+            <div className="text-sm text-muted-foreground mb-4">
               Select students to enroll in this subject. Currently enrolled: {enrolledStudents.length} students
             </div>
 
@@ -479,7 +479,7 @@ export default function Subject() {
                   ? getEnrolledStudents(selectedSubjectId).some((s) => s.id === student.id)
                   : false
                 return (
-                  <div key={student.id} className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-gray-50">
+                  <div key={student.id} className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-muted/50">
                     <Checkbox
                       id={`student-${student.id}`}
                       checked={isEnrolled}
@@ -488,11 +488,11 @@ export default function Subject() {
                     <div className="flex-1">
                       <label
                         htmlFor={`student-${student.id}`}
-                        className="text-sm font-medium text-gray-900 cursor-pointer"
+                        className="text-sm font-medium text-foreground cursor-pointer"
                       >
                         {student.name}
                       </label>
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-muted-foreground">
                         {student.course} - {student.semester} Semester
                       </div>
                     </div>
@@ -516,14 +516,14 @@ export default function Subject() {
       <Dialog open={isModalOpen || isEditModalOpen} onOpenChange={handleCancel}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-gray-900">
+            <DialogTitle className="text-lg font-semibold text-foreground">
               {editingSubjectId ? "Edit Subject" : "Add Subject"}
             </DialogTitle>
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Subject Name</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Subject Name</label>
               <Input
                 type="text"
                 value={formData.name}
@@ -535,7 +535,7 @@ export default function Subject() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Subject Code</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Subject Code</label>
               <Input
                 type="text"
                 value={formData.code}
@@ -547,11 +547,11 @@ export default function Subject() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Course</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Course</label>
               <select
                 value={formData.course}
                 onChange={(e) => handleInputChange("course", e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
                 required
               >
                 <option value="">Select Course</option>
@@ -564,11 +564,11 @@ export default function Subject() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Teacher</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Teacher</label>
               <select
                 value={formData.teacher}
                 onChange={(e) => handleInputChange("teacher", e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
                 required
               >
                 <option value="">Select Teacher</option>

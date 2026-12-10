@@ -39,6 +39,7 @@ import {
 } from "recharts"
 import { useData } from "@/lib/data-context"
 import AttendanceHeatmap from "@/components/attendance-heatmap"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const lineChartData = [
   { time: "00:00", present: 32, absent: 15, attendance: 12 },
@@ -140,17 +141,17 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-background text-foreground flex">
       {/* Sidebar */}
-      <div className="w-64 bg-white shadow-sm border-r">
+      <div className="w-64 bg-sidebar text-sidebar-foreground shadow-sm border-r border-sidebar-border">
         <div className="p-6">
-          <h1 className="text-2xl font-bold text-gray-900">Attendify</h1>
+          <h1 className="text-2xl font-bold text-foreground">Attendify</h1>
         </div>
 
         <nav className="px-4 space-y-1">
           {/* ANALYSE Section */}
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">ANALYSE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">ANALYSE</p>
             {sidebarItems.map((item) => {
               const Icon = item.icon
               return (
@@ -159,8 +160,8 @@ export default function Dashboard() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeNav === item.id
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -173,7 +174,7 @@ export default function Dashboard() {
           {/* MANAGE Section (hidden for students) */}
           {userType !== "student" && (
             <div className="mb-6">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">MANAGE</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">MANAGE</p>
               {manageItems.map((item) => {
                 const Icon = item.icon
                 return (
@@ -182,8 +183,8 @@ export default function Dashboard() {
                     onClick={() => handleNavigation(item)}
                     className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                       activeNav === item.id
-                        ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                        : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                        ? "bg-primary/10 text-primary border-r-2 border-primary"
+                        : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                     }`}
                   >
                     <Icon className="mr-3 h-5 w-5" />
@@ -196,10 +197,10 @@ export default function Dashboard() {
 
           {/* CHAL CHLA NIKAL Section */}
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
             <button
               onClick={() => (window.location.href = "/")}
-              className="w-full flex items-center px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors"
+              className="w-full flex items-center px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
             >
               <LogOut className="mr-3 h-5 w-5" />
               Logout
@@ -211,66 +212,67 @@ export default function Dashboard() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
         {/* Header */}
-        <header className="bg-white shadow-sm border-b px-6 py-4">
+        <header className="bg-card text-card-foreground shadow-sm border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input placeholder="Search" className="pl-10 w-80 bg-gray-50 border-gray-200" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                <Input placeholder="Search" className="pl-10 w-80 bg-muted/60 border-border" />
               </div>
             </div>
 
             <div className="flex items-center space-x-4">
+              <ThemeToggle />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="sm" className="relative">
                     <Bell className="h-5 w-5" />
-                    <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-xs p-0 flex items-center justify-center">
+                    <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-600 text-white text-xs p-0 flex items-center justify-center">
                       3
                     </Badge>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-80 p-2">
-                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-border mb-1">
                     <span className="font-semibold text-sm">Notifications</span>
-                    <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
+                    <span className="text-xs text-primary cursor-pointer hover:underline">Mark all as read</span>
                   </div>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
-                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">New teacher created</span>
+                      <span className="text-[10px] text-muted-foreground">32 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                    <span className="text-xs text-muted-foreground font-normal">A new teacher account was successfully registered.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
-                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">Student attendance updated</span>
+                      <span className="text-[10px] text-muted-foreground">56 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Attendance records for BIT class have been updated.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
-                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                      <span className="text-xs font-semibold text-foreground">Absence processed</span>
+                      <span className="text-[10px] text-muted-foreground">2 hrs ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Substitute teacher auto-assigned for Leave Request.</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
-                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-gray-600" />
+                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-accent">
+                    <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-muted-foreground" />
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Peterpan</span>
-                    <ChevronDown className="h-4 w-4 text-gray-500" />
+                    <span className="text-sm font-medium text-foreground">Peterpan</span>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem onClick={handleLogout} className="text-red-600 focus:text-red-600">
+                  <DropdownMenuItem onClick={handleLogout} className="text-red-600 dark:text-red-400 focus:text-red-600 dark:focus:text-red-400">
                     <LogOut className="mr-2 h-4 w-4" />
                     Logout
                   </DropdownMenuItem>
@@ -283,8 +285,8 @@ export default function Dashboard() {
         {/* Page Content */}
         <main className="flex-1 p-6">
           <div className="mb-6">
-            <h2 className="text-3xl font-bold text-blue-600 mb-2">Dashboard</h2>
-            <div className="text-sm text-gray-500">
+            <h2 className="text-3xl font-bold text-primary mb-2">Dashboard</h2>
+            <div className="text-sm text-muted-foreground">
               <span>Home</span> <span className="mx-2">/</span> <span>Dashboard</span>
             </div>
           </div>
@@ -292,60 +294,60 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
             {/* Stats Cards */}
             <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-blue-600">Present</CardTitle>
-                    <span className="text-xs text-gray-500">Today</span>
+                    <CardTitle className="text-sm font-medium text-primary">Present</CardTitle>
+                    <span className="text-xs text-muted-foreground">Today</span>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-blue-600 mb-1">{stats.totalPresent}</div>
-                  <div className="text-xs text-gray-500">{stats.attendanceRate}% attendance rate</div>
+                  <div className="text-3xl font-bold text-primary mb-1">{stats.totalPresent}</div>
+                  <div className="text-xs text-muted-foreground">{stats.attendanceRate}% attendance rate</div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-blue-600">Absent</CardTitle>
-                    <span className="text-xs text-gray-500">Today</span>
+                    <CardTitle className="text-sm font-medium text-primary">Absent</CardTitle>
+                    <span className="text-xs text-muted-foreground">Today</span>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-blue-600 mb-1">{stats.totalAbsent}</div>
-                  <div className="text-xs text-gray-500">{100 - stats.attendanceRate}% absence rate</div>
+                  <div className="text-3xl font-bold text-primary mb-1">{stats.totalAbsent}</div>
+                  <div className="text-xs text-muted-foreground">{100 - stats.attendanceRate}% absence rate</div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-blue-600">Students</CardTitle>
-                    <span className="text-xs text-gray-500">Total</span>
+                    <CardTitle className="text-sm font-medium text-primary">Students</CardTitle>
+                    <span className="text-xs text-muted-foreground">Total</span>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-blue-600 mb-1">{stats.totalStudents}</div>
-                  <div className="text-xs text-gray-500">{stats.totalSubjects} subjects</div>
+                  <div className="text-3xl font-bold text-primary mb-1">{stats.totalStudents}</div>
+                  <div className="text-xs text-muted-foreground">{stats.totalSubjects} subjects</div>
                 </CardContent>
               </Card>
             </div>
 
             {/* Recent Activities */}
             <div className="lg:col-span-1">
-              <Card className="bg-white h-fit">
+              <Card className="bg-card h-fit">
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-green-600">Recent Activities</CardTitle>
-                    <span className="text-xs text-gray-500">Today</span>
+                    <CardTitle className="text-sm font-medium text-emerald-600 dark:text-emerald-400">Recent Activities</CardTitle>
+                    <span className="text-xs text-muted-foreground">Today</span>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {recentActivities.map((activity, index) => (
                     <div key={index} className="flex items-start space-x-3">
-                      <span className="text-xs text-gray-500 mt-1 min-w-[3rem]">{activity.time}</span>
-                      <span className="text-sm text-gray-700">{activity.activity}</span>
+                      <span className="text-xs text-muted-foreground mt-1 min-w-[3rem]">{activity.time}</span>
+                      <span className="text-sm text-foreground">{activity.activity}</span>
                     </div>
                   ))}
                 </CardContent>
@@ -354,11 +356,11 @@ export default function Dashboard() {
 
             {/* Reports Chart */}
             <div className="lg:col-span-2">
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-green-600">Reports</CardTitle>
-                    <span className="text-xs text-gray-500">Today</span>
+                    <CardTitle className="text-sm font-medium text-emerald-600 dark:text-emerald-400">Reports</CardTitle>
+                    <span className="text-xs text-muted-foreground">Today</span>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -403,11 +405,11 @@ export default function Dashboard() {
 
             {/* Attendance Pie Chart */}
             <div className="lg:col-span-2">
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-green-600">Attendance Breakdown</CardTitle>
-                    <span className="text-xs text-gray-500">Today</span>
+                    <CardTitle className="text-sm font-medium text-emerald-600 dark:text-emerald-400">Attendance Breakdown</CardTitle>
+                    <span className="text-xs text-muted-foreground">Today</span>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -438,11 +440,11 @@ export default function Dashboard() {
 
             {/* Attendance Report */}
             <div className="lg:col-span-2">
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-green-600">Subject Report</CardTitle>
-                    <span className="text-xs text-gray-500">This Month</span>
+                    <CardTitle className="text-sm font-medium text-emerald-600 dark:text-emerald-400">Subject Report</CardTitle>
+                    <span className="text-xs text-muted-foreground">This Month</span>
                   </div>
                 </CardHeader>
                 <CardContent>

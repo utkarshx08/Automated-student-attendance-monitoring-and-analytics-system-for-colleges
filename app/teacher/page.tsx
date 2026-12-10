@@ -254,16 +254,16 @@ export default function Teacher() {
   })()
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      <div className="w-64 bg-white shadow-sm border-r">
+    <div className="min-h-screen bg-background text-foreground flex">
+      <div className="w-64 bg-sidebar text-sidebar-foreground shadow-sm border-r border-sidebar-border">
         <div className="p-6">
-          <h1 className="text-2xl font-bold text-gray-900">Attendify</h1>
+          <h1 className="text-2xl font-bold text-foreground">Attendify</h1>
         </div>
 
         <nav className="px-4 space-y-1">
 
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">ANALYSE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">ANALYSE</p>
             {sidebarItems.map((item) => {
               const Icon = item.icon
               return (
@@ -272,8 +272,8 @@ export default function Teacher() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeNav === item.id
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -284,7 +284,7 @@ export default function Teacher() {
           </div>
 
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">MANAGE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">MANAGE</p>
             {manageItems.map((item) => {
               const Icon = item.icon
               return (
@@ -293,8 +293,8 @@ export default function Teacher() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeNav === item.id
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -305,10 +305,10 @@ export default function Teacher() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
             <button
               onClick={handleLogout}
-              className="w-full flex items-center px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors"
+              className="w-full flex items-center px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
             >
               <LogOut className="mr-3 h-5 w-5" />
               Logout
@@ -318,12 +318,12 @@ export default function Teacher() {
       </div>
 
       <div className="flex-1 flex flex-col">
-        <header className="bg-white shadow-sm border-b px-6 py-4">
+        <header className="bg-card text-card-foreground shadow-sm border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input placeholder="Search" className="pl-10 w-80 bg-gray-50 border-gray-200" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                <Input placeholder="Search" className="pl-10 w-80 bg-muted/60 border-border" />
               </div>
             </div>
 
@@ -339,42 +339,42 @@ export default function Teacher() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-80 p-2">
-                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-border mb-1">
                     <span className="font-semibold text-sm">Notifications</span>
                     <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
                   </div>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
-                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">New teacher created</span>
+                      <span className="text-[10px] text-muted-foreground">32 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                    <span className="text-xs text-muted-foreground font-normal">A new teacher account was successfully registered.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
-                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">Student attendance updated</span>
+                      <span className="text-[10px] text-muted-foreground">56 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Attendance records for BIT class have been updated.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
-                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                      <span className="text-xs font-semibold text-foreground">Absence processed</span>
+                      <span className="text-[10px] text-muted-foreground">2 hrs ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Substitute teacher auto-assigned for Leave Request.</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
-                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-gray-600" />
+                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-muted/50">
+                    <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-muted-foreground" />
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Peterpan</span>
-                    <ChevronDown className="h-4 w-4 text-gray-500" />
+                    <span className="text-sm font-medium text-foreground">Peterpan</span>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
@@ -392,7 +392,7 @@ export default function Teacher() {
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-3xl font-bold text-blue-600 mb-2">Teacher</h2>
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-muted-foreground">
                 <span>Manage</span> <span className="mx-2">/</span> <span>Teacher</span>
                 {isAddModalOpen ||
                   (isEditModalOpen && (
@@ -406,21 +406,21 @@ export default function Teacher() {
               <Button className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => setIsAddModalOpen(true)}>
                 Add Teacher
               </Button>
-              <Button className="bg-yellow-400 hover:bg-yellow-500 text-black" onClick={() => setIsLeaveModalOpen(true)}>
+              <Button className="bg-yellow-400 hover:bg-amber-500/100 text-black" onClick={() => setIsLeaveModalOpen(true)}>
                 Apply for Leave
               </Button>
             </div>
           </div>
 
-          <Card className="bg-white">
+          <Card className="bg-card">
             <CardHeader className="pb-4">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg font-semibold text-gray-900">Current Teachers</CardTitle>
+                <CardTitle className="text-lg font-semibold text-foreground">Current Teachers</CardTitle>
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <Input
                     placeholder="Search..."
-                    className="pl-10 w-64 bg-gray-50 border-gray-200"
+                    className="pl-10 w-64 bg-muted/60 border-border"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -431,37 +431,37 @@ export default function Teacher() {
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="text-left py-3 px-4 font-medium text-gray-700">#</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-700">Teacher name</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-700">Address</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-700">Email</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-700">Username</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-700">Password</th>
-                          <th className="text-left py-3 px-4 font-medium text-gray-700">Action</th>
+                    <tr className="border-b border-border">
+                      <th className="text-left py-3 px-4 font-medium text-foreground">#</th>
+                      <th className="text-left py-3 px-4 font-medium text-foreground">Teacher name</th>
+                      <th className="text-left py-3 px-4 font-medium text-foreground">Address</th>
+                      <th className="text-left py-3 px-4 font-medium text-foreground">Email</th>
+                      <th className="text-left py-3 px-4 font-medium text-foreground">Username</th>
+                      <th className="text-left py-3 px-4 font-medium text-foreground">Password</th>
+                          <th className="text-left py-3 px-4 font-medium text-foreground">Action</th>
                     </tr>
                   </thead>
                   <tbody>
                     {visibleTeachers.map((teacher, index) => (
                       <tr
                         key={teacher.id}
-                        className={`border-b border-gray-100 hover:bg-gray-50 ${
-                          isTeacherOnLeave(teacher.id) ? "bg-yellow-50" : ""
+                        className={`border-b border-border hover:bg-muted/50 ${
+                          isTeacherOnLeave(teacher.id) ? "bg-amber-500/10" : ""
                         }`}
                       >
-                        <td className="py-3 px-4 text-gray-600">{index + 1}</td>
-                          <td className="py-3 px-4 text-gray-900">{teacher.name}</td>
-                        <td className="py-3 px-4 text-gray-600">{teacher.address || ""}</td>
-                        <td className="py-3 px-4 text-gray-600">{teacher.email}</td>
-                        <td className="py-3 px-4 text-gray-600">{teacher.username}</td>
-                        <td className="py-3 px-4 text-gray-600">{teacher.password}</td>
+                        <td className="py-3 px-4 text-muted-foreground">{index + 1}</td>
+                          <td className="py-3 px-4 text-foreground">{teacher.name}</td>
+                        <td className="py-3 px-4 text-muted-foreground">{teacher.address || ""}</td>
+                        <td className="py-3 px-4 text-muted-foreground">{teacher.email}</td>
+                        <td className="py-3 px-4 text-muted-foreground">{teacher.username}</td>
+                        <td className="py-3 px-4 text-muted-foreground">{teacher.password}</td>
                         <td className="py-3 px-4">
                           {userType === "admin" ? (
                             <div className="flex items-center space-x-2">
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-8 w-8 p-0 hover:bg-blue-50"
+                                className="h-8 w-8 p-0 hover:bg-blue-500/10"
                                 onClick={() => handleEdit(teacher)}
                               >
                                 <Edit className="h-4 w-4 text-blue-600" />
@@ -470,7 +470,7 @@ export default function Teacher() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-8 w-8 p-0 hover:bg-red-50"
+                                className="h-8 w-8 p-0 hover:bg-red-500/10"
                                 onClick={() => handleDelete(teacher.id)}
                               >
                                 <Trash2 className="h-4 w-4 text-red-600" />
@@ -479,7 +479,7 @@ export default function Teacher() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-8 w-8 p-0 hover:bg-yellow-50"
+                                className="h-8 w-8 p-0 hover:bg-amber-500/10"
                                 onClick={() => {
                                   setLeaveForm({ teacherId: teacher.id, timetableEntryId: timetable[0]?.id || 0, date: new Date().toISOString().split("T")[0], replacementTeacherId: 0, autoAssign: true })
                                   setIsLeaveModalOpen(true)
@@ -500,27 +500,27 @@ export default function Teacher() {
 
           {/* Leave Requests Panel */}
           <div className="mt-6">
-            <Card className="bg-white">
+            <Card className="bg-card">
               <CardHeader className="pb-4">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg font-semibold text-gray-900">Leave Requests</CardTitle>
-                  <span className="text-sm text-gray-500">Open requests</span>
+                  <CardTitle className="text-lg font-semibold text-foreground">Leave Requests</CardTitle>
+                  <span className="text-sm text-muted-foreground">Open requests</span>
                 </div>
               </CardHeader>
               <CardContent>
                 {leaveRequests.filter((l) => l.status === "open").length === 0 ? (
-                  <div className="text-sm text-gray-500">No open leave requests</div>
+                  <div className="text-sm text-muted-foreground">No open leave requests</div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-gray-200">
-                          <th className="text-left py-3 px-4 text-sm text-gray-600">#</th>
-                          <th className="text-left py-3 px-4 text-sm text-gray-600">Teacher</th>
-                          <th className="text-left py-3 px-4 text-sm text-gray-600">Class / Time</th>
-                          <th className="text-left py-3 px-4 text-sm text-gray-600">Date</th>
-                          <th className="text-left py-3 px-4 text-sm text-gray-600">Replacement</th>
-                          <th className="text-left py-3 px-4 text-sm text-gray-600">Action</th>
+                        <tr className="border-b border-border">
+                          <th className="text-left py-3 px-4 text-sm text-muted-foreground">#</th>
+                          <th className="text-left py-3 px-4 text-sm text-muted-foreground">Teacher</th>
+                          <th className="text-left py-3 px-4 text-sm text-muted-foreground">Class / Time</th>
+                          <th className="text-left py-3 px-4 text-sm text-muted-foreground">Date</th>
+                          <th className="text-left py-3 px-4 text-sm text-muted-foreground">Replacement</th>
+                          <th className="text-left py-3 px-4 text-sm text-muted-foreground">Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -530,12 +530,12 @@ export default function Teacher() {
                             const teacher = teachersData.find((t) => t.id === lr.teacherId)
                             const tt = timetable.find((t) => t.id === lr.timetableEntryId)
                             return (
-                              <tr key={lr.id} className="border-b border-gray-100">
-                                <td className="py-3 px-4 text-gray-600">{idx + 1}</td>
-                                <td className="py-3 px-4 text-gray-800">{teacher?.name || "-"}</td>
-                                <td className="py-3 px-4 text-gray-600">{tt ? `${tt.day} ${tt.timeSlot}` : "-"}</td>
-                                <td className="py-3 px-4 text-gray-600">{lr.date}</td>
-                                <td className="py-3 px-4 text-gray-600">{lr.replacementTeacherId ? teachersData.find((t) => t.id === lr.replacementTeacherId)?.name : "Auto"}</td>
+                              <tr key={lr.id} className="border-b border-border">
+                                <td className="py-3 px-4 text-muted-foreground">{idx + 1}</td>
+                                <td className="py-3 px-4 text-foreground">{teacher?.name || "-"}</td>
+                                <td className="py-3 px-4 text-muted-foreground">{tt ? `${tt.day} ${tt.timeSlot}` : "-"}</td>
+                                <td className="py-3 px-4 text-muted-foreground">{lr.date}</td>
+                                <td className="py-3 px-4 text-muted-foreground">{lr.replacementTeacherId ? teachersData.find((t) => t.id === lr.replacementTeacherId)?.name : "Auto"}</td>
                                 <td className="py-3 px-4">
                                   <div className="flex items-center space-x-2">
                                     {/* Auto-assign only available to admins */}
@@ -626,13 +626,13 @@ export default function Teacher() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-gray-900">
+            <DialogTitle className="text-lg font-semibold text-foreground">
               {editingTeacherId ? "Edit teacher" : "Add a teacher"}
             </DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Full name</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Full name</label>
               <Input
                 name="name"
                 placeholder="Full name"
@@ -641,7 +641,7 @@ export default function Teacher() {
                 className="w-full"
                 required
               />
-              <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Address</label>
               <Input
                 name="address"
                 placeholder="Apartment, studio, or floor"
@@ -670,12 +670,12 @@ export default function Teacher() {
       <Dialog open={isLeaveModalOpen} onOpenChange={(open) => setIsLeaveModalOpen(open)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-gray-900">Apply for Leave</DialogTitle>
+            <DialogTitle className="text-lg font-semibold text-foreground">Apply for Leave</DialogTitle>
           </DialogHeader>
 
           <form onSubmit={submitLeave} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Teacher</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Teacher</label>
               <select
                 name="teacherId"
                 value={leaveForm.teacherId}
@@ -692,7 +692,7 @@ export default function Teacher() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Class / Time</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Class / Time</label>
               <select
                 name="timetableEntryId"
                 value={leaveForm.timetableEntryId}
@@ -709,12 +709,12 @@ export default function Teacher() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Date</label>
               <Input name="date" type="date" value={leaveForm.date} onChange={handleLeaveInputChange} className="w-full" />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Replacement (optional)</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Replacement (optional)</label>
               <select
                 name="replacementTeacherId"
                 value={leaveForm.replacementTeacherId}
@@ -733,7 +733,7 @@ export default function Teacher() {
             {leaveError && <div className="text-sm text-red-600">{leaveError}</div>}
 
             <div className="flex space-x-3 pt-4">
-              <Button type="submit" className="bg-yellow-400 hover:bg-yellow-500 text-black">
+              <Button type="submit" className="bg-yellow-400 hover:bg-amber-500/100 text-black">
                 Apply
               </Button>
               <Button type="button" variant="outline" onClick={() => setIsLeaveModalOpen(false)}>

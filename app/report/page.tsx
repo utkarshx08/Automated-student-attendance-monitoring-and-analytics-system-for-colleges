@@ -350,15 +350,15 @@ export default function ReportPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      <div className="w-64 bg-white shadow-sm border-r">
+    <div className="flex h-screen bg-muted/60">
+      <div className="w-64 bg-sidebar text-sidebar-foreground shadow-sm border-r border-sidebar-border">
         <div className="p-6">
-          <h1 className="text-2xl font-bold text-gray-900">Attendify</h1>
+          <h1 className="text-2xl font-bold text-foreground">Attendify</h1>
         </div>
 
         <nav className="px-4 space-y-1">
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">ANALYSE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">ANALYSE</p>
             {sidebarItems.map((item) => {
               const Icon = item.icon
               return (
@@ -367,8 +367,8 @@ export default function ReportPage() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     item.id === "report"
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -379,14 +379,14 @@ export default function ReportPage() {
           </div>
 
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">MANAGE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">MANAGE</p>
             {manageItems.map((item) => {
               const Icon = item.icon
               return (
                 <button
                   key={item.id}
                   onClick={() => handleNavigation(item)}
-                  className="w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                  className="w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                 >
                   <Icon className="mr-3 h-5 w-5" />
                   {item.label}
@@ -396,10 +396,10 @@ export default function ReportPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
             <button
               onClick={handleLogout}
-              className="w-full flex items-center px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors"
+              className="w-full flex items-center px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
             >
               <LogOut className="mr-3 h-5 w-5" />
               Logout
@@ -409,11 +409,11 @@ export default function ReportPage() {
       </div>
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <header className="bg-white shadow-sm border-b px-6 py-4">
+        <header className="bg-card text-card-foreground shadow-sm border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-semibold text-gray-900">Report</h1>
-              <p className="text-sm text-gray-500">Manage / Report</p>
+              <h1 className="text-2xl font-semibold text-foreground">Report</h1>
+              <p className="text-sm text-muted-foreground">Manage / Report</p>
             </div>
             <div className="flex items-center space-x-4">
               <ThemeToggle />
@@ -427,42 +427,42 @@ export default function ReportPage() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-80 p-2">
-                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-border mb-1">
                     <span className="font-semibold text-sm">Notifications</span>
                     <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
                   </div>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
-                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">New teacher created</span>
+                      <span className="text-[10px] text-muted-foreground">32 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                    <span className="text-xs text-muted-foreground font-normal">A new teacher account was successfully registered.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
-                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">Student attendance updated</span>
+                      <span className="text-[10px] text-muted-foreground">56 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Attendance records for BIT class have been updated.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
-                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                      <span className="text-xs font-semibold text-foreground">Absence processed</span>
+                      <span className="text-[10px] text-muted-foreground">2 hrs ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Substitute teacher auto-assigned for Leave Request.</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
-                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-gray-600" />
+                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-muted/50">
+                    <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-muted-foreground" />
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Peterpan</span>
-                    <ChevronDown className="h-4 w-4 text-gray-500" />
+                    <span className="text-sm font-medium text-foreground">Peterpan</span>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
@@ -723,7 +723,7 @@ export default function ReportPage() {
                           <p className="text-xs text-amber-600 font-medium">Late</p>
                           <p className="text-xl font-bold text-amber-600">{reportData.summary.late}</p>
                         </div>
-                        <div className="bg-blue-50 border border-blue-100 p-3 rounded-lg text-center">
+                        <div className="bg-blue-500/10 border border-blue-100 p-3 rounded-lg text-center">
                           <p className="text-xs text-blue-600 font-medium">Attendance %</p>
                           <p className="text-xl font-bold text-blue-600">{reportData.summary.attendance_percentage}%</p>
                         </div>
@@ -836,11 +836,11 @@ export default function ReportPage() {
                     <table className="w-full border-collapse">
                       <thead>
                         <tr>
-                          <th className="border border-gray-200 p-3 bg-gray-50 text-left font-medium">Time</th>
+                          <th className="border border-border p-3 bg-muted/60 text-left font-medium">Time</th>
                           {weekDays.map((day) => (
                             <th
                               key={day}
-                              className="border border-gray-200 p-3 bg-gray-50 text-center font-medium min-w-48"
+                              className="border border-border p-3 bg-muted/60 text-center font-medium min-w-48"
                             >
                               {day}
                             </th>
@@ -850,11 +850,11 @@ export default function ReportPage() {
                       <tbody>
                         {timeSlots.map((slot) => (
                           <tr key={slot}>
-                            <td className="border border-gray-200 p-3 bg-gray-50 font-medium text-sm">{slot}</td>
+                            <td className="border border-border p-3 bg-muted/60 font-medium text-sm">{slot}</td>
                             {weekDays.map((day) => {
                               const classData = displayTimetable[day]?.[slot]
                               return (
-                                <td key={`${day}-${slot}`} className="border border-gray-200 p-2">
+                                <td key={`${day}-${slot}`} className="border border-border p-2">
                                   {classData ? (
                                     <div className="space-y-2">
                                       <button
@@ -863,17 +863,17 @@ export default function ReportPage() {
                                       >
                                         {classData.subject}
                                       </button>
-                                      <div className="text-xs text-gray-600">{classData.teacher}</div>
+                                      <div className="text-xs text-muted-foreground">{classData.teacher}</div>
                                       <div className="flex items-center justify-between">
                                         <Badge variant="secondary" className="text-xs">
                                           {classData.course}
                                         </Badge>
-                                        <div className="flex items-center gap-1 text-xs text-gray-500">
+                                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
                                           <Users className="w-3 h-3" />
                                           {classData.studentCount}
                                         </div>
                                       </div>
-                                      <div className="text-xs text-gray-500">{classData.room}</div>
+                                      <div className="text-xs text-muted-foreground">{classData.room}</div>
                                       <Button
                                         variant="ghost"
                                         size="sm"
@@ -892,7 +892,7 @@ export default function ReportPage() {
                                         setSelectedSlot({ day, timeSlot: slot })
                                         setIsAddingClass(true)
                                       }}
-                                      className="w-full text-gray-400 text-xs text-center py-4 hover:bg-gray-50 hover:text-gray-600 rounded"
+                                      className="w-full text-muted-foreground text-xs text-center py-4 hover:bg-muted/50 hover:text-muted-foreground rounded"
                                     >
                                       <Plus className="w-4 h-4 mx-auto mb-1" />
                                       Add Class
@@ -972,7 +972,7 @@ export default function ReportPage() {
                         {teachers.map((teacher) => {
                           const teacherSubjects = subjects.filter((s) => s.teacherId === teacher.id)
                           return (
-                            <div key={teacher.id} className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                            <div key={teacher.id} className="flex justify-between items-center p-2 bg-muted/60 rounded">
                               <span className="text-sm">{teacher.name}</span>
                               <Badge variant="outline">{teacherSubjects.length} subjects</Badge>
                             </div>
@@ -984,16 +984,16 @@ export default function ReportPage() {
                     <div>
                       <h3 className="font-medium mb-3">Class Capacity</h3>
                       <div className="space-y-2">
-                        <div className="flex justify-between items-center p-2 bg-gray-50 rounded-lg">
-                          <span className="text-sm text-gray-600">Average Students per Class</span>
+                        <div className="flex justify-between items-center p-2 bg-muted/60 rounded-lg">
+                          <span className="text-sm text-muted-foreground">Average Students per Class</span>
                           <Badge variant="outline">{averageStudentsPerClass} students</Badge>
                         </div>
-                        <div className="flex justify-between items-center p-2 bg-gray-50 rounded-lg">
-                          <span className="text-sm text-gray-600">Total Weekly Classes</span>
+                        <div className="flex justify-between items-center p-2 bg-muted/60 rounded-lg">
+                          <span className="text-sm text-muted-foreground">Total Weekly Classes</span>
                           <Badge variant="outline">{totalClasses} classes</Badge>
                         </div>
-                        <div className="flex justify-between items-center p-2 bg-gray-50 rounded-lg">
-                          <span className="text-sm text-gray-600">Active Courses</span>
+                        <div className="flex justify-between items-center p-2 bg-muted/60 rounded-lg">
+                          <span className="text-sm text-muted-foreground">Active Courses</span>
                           <Badge variant="outline">{courses.length} courses</Badge>
                         </div>
                       </div>
@@ -1010,12 +1010,12 @@ export default function ReportPage() {
                         return (
                           <div key={subject.id} className="p-4 border rounded-lg">
                             <h4 className="font-medium text-blue-600">{subject.name}</h4>
-                            <p className="text-sm text-gray-600 mt-1">Code: {subject.code}</p>
-                            <p className="text-sm text-gray-600">Teacher: {teacher?.name || "Unassigned"}</p>
-                            <p className="text-sm text-gray-600">Course: {subject.course}</p>
+                            <p className="text-sm text-muted-foreground mt-1">Code: {subject.code}</p>
+                            <p className="text-sm text-muted-foreground">Teacher: {teacher?.name || "Unassigned"}</p>
+                            <p className="text-sm text-muted-foreground">Course: {subject.course}</p>
                             <div className="mt-2 flex items-center gap-1">
-                              <Users className="w-4 h-4 text-gray-400" />
-                              <span className="text-sm text-gray-600">{enrolledStudents.length} students</span>
+                              <Users className="w-4 h-4 text-muted-foreground" />
+                              <span className="text-sm text-muted-foreground">{enrolledStudents.length} students</span>
                             </div>
                           </div>
                         )
@@ -1103,7 +1103,7 @@ export default function ReportPage() {
               </DialogHeader>
 
               <div className="flex-1 overflow-y-auto space-y-4">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg flex-wrap gap-2">
+                <div className="flex items-center justify-between p-4 bg-muted/60 rounded-lg flex-wrap gap-2">
                   <div className="flex items-center gap-4 flex-wrap">
                     <Button
                       variant={!isCameraMode ? "default" : "outline"}
@@ -1148,18 +1148,18 @@ export default function ReportPage() {
                         <div key={student.id} className="flex items-center justify-between p-3 border rounded-lg">
                           <div className="flex-1 min-w-0">
                             <div className="font-medium truncate">
-                              <span className="text-sm text-gray-500 mr-3">
+                              <span className="text-sm text-muted-foreground mr-3">
                                 {counts.presentCount} / {counts.totalClasses}
                                 {counts.totalClasses > 0 && (
-                                  <span className="text-xs text-gray-400 ml-2">({Math.round((counts.presentCount / counts.totalClasses) * 100)}%)</span>
+                                  <span className="text-xs text-muted-foreground ml-2">({Math.round((counts.presentCount / counts.totalClasses) * 100)}%)</span>
                                 )}
                               </span>
                               {student.name}
                             </div>
 
-                            <div className="text-sm text-gray-600 truncate">{student.email}</div>
+                            <div className="text-sm text-muted-foreground truncate">{student.email}</div>
 
-                            <div className="text-xs text-gray-500">
+                            <div className="text-xs text-muted-foreground">
                               {student.faceData ? "✅ Face data available" : "❌ No face data"}
                             </div>
 

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export default function LoginPage() {
   const [userType, setUserType] = useState("teacher")
@@ -110,10 +111,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-100 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50/70 to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/60 transition-colors">
       {/* Header */}
-      <div className="p-6">
-        <h1 className="text-2xl font-bold text-gray-900">Attendify</h1>
+      <div className="flex items-center justify-between p-6">
+        <h1 className="text-2xl font-bold text-foreground">Attendify</h1>
+        <ThemeToggle />
       </div>
 
       {/* Main Content */}
@@ -122,20 +124,20 @@ export default function LoginPage() {
           {/* Left Side - Hero Content */}
           <div className="space-y-6">
             <div className="space-y-2">
-              <h2 className="text-5xl font-bold text-gray-900 leading-tight">Attendance</h2>
-              <h2 className="text-5xl font-bold text-blue-600 leading-tight">for your business</h2>
+              <h2 className="text-5xl font-bold text-foreground leading-tight">Attendance</h2>
+              <h2 className="text-5xl font-bold text-primary leading-tight">for your business</h2>
             </div>
-            <p className="text-gray-600 text-lg leading-relaxed max-w-lg">
+            <p className="text-muted-foreground text-lg leading-relaxed max-w-lg">
               Quickly track attendance and get concise class reports.
             </p>
           </div>
 
           {/* Right Side - Login Form */}
           <div className="flex justify-center lg:justify-end">
-            <Card className="w-full max-w-md bg-white shadow-lg border-0">
+            <Card className="w-full max-w-md bg-card text-card-foreground shadow-lg border border-border">
               <CardContent className="p-8 space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="institution" className="text-sm font-medium text-gray-700">
+                  <Label htmlFor="institution" className="text-sm font-medium text-foreground">
                     Select Your Institution
                   </Label>
                   <Select value={selectedInstitution} onValueChange={setSelectedInstitution}>
@@ -155,56 +157,62 @@ export default function LoginPage() {
                 <div className="grid grid-cols-3 gap-3">
                   <div
                     className={`flex items-center space-x-2 p-3 rounded-lg border-2 cursor-pointer transition-colors ${
-                      userType === "teacher" ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                      userType === "teacher"
+                        ? "border-blue-500 bg-blue-500/10 dark:bg-blue-500/15"
+                        : "border-border hover:border-muted-foreground/50"
                     }`}
                     onClick={() => setUserType("teacher")}
                   >
                     <div
                       className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                        userType === "teacher" ? "border-blue-500" : "border-gray-300"
+                        userType === "teacher" ? "border-blue-500" : "border-muted-foreground/50"
                       }`}
                     >
                       {userType === "teacher" && <div className="w-2 h-2 rounded-full bg-blue-500"></div>}
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Teacher</span>
+                    <span className="text-sm font-medium text-foreground">Teacher</span>
                   </div>
 
                   <div
                     className={`flex items-center space-x-2 p-3 rounded-lg border-2 cursor-pointer transition-colors ${
-                      userType === "admin" ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                      userType === "admin"
+                        ? "border-blue-500 bg-blue-500/10 dark:bg-blue-500/15"
+                        : "border-border hover:border-muted-foreground/50"
                     }`}
                     onClick={() => setUserType("admin")}
                   >
                     <div
                       className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                        userType === "admin" ? "border-blue-500" : "border-gray-300"
+                        userType === "admin" ? "border-blue-500" : "border-muted-foreground/50"
                       }`}
                     >
                       {userType === "admin" && <div className="w-2 h-2 rounded-full bg-blue-500"></div>}
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Admin</span>
+                    <span className="text-sm font-medium text-foreground">Admin</span>
                   </div>
 
                   <div
                     className={`flex items-center space-x-2 p-3 rounded-lg border-2 cursor-pointer transition-colors ${
-                      userType === "student" ? "border-green-500 bg-green-50" : "border-gray-200 hover:border-gray-300"
+                      userType === "student"
+                        ? "border-green-500 bg-green-500/10 dark:bg-green-500/15"
+                        : "border-border hover:border-muted-foreground/50"
                     }`}
                     onClick={() => setUserType("student")}
                   >
                     <div
                       className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                        userType === "student" ? "border-green-500" : "border-gray-300"
+                        userType === "student" ? "border-green-500" : "border-muted-foreground/50"
                       }`}
                     >
                       {userType === "student" && <div className="w-2 h-2 rounded-full bg-green-500"></div>}
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Student</span>
+                    <span className="text-sm font-medium text-foreground">Student</span>
                   </div>
                 </div>
 
                 {/* Username Field */}
                 <div className="space-y-2">
-                  <Label htmlFor="username" className="text-sm font-medium text-gray-700">
+                  <Label htmlFor="username" className="text-sm font-medium text-foreground">
                     Username
                   </Label>
                   <Input
@@ -212,13 +220,13 @@ export default function LoginPage() {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full"
                   />
                 </div>
 
                 {/* Password Field */}
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-sm font-medium text-gray-700">
+                  <Label htmlFor="password" className="text-sm font-medium text-foreground">
                     Password
                   </Label>
                   <Input
@@ -226,7 +234,7 @@ export default function LoginPage() {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full"
                   />
                 </div>
 
@@ -238,7 +246,7 @@ export default function LoginPage() {
                     onCheckedChange={(checked) => setRememberMe(checked as boolean)}
                     className="data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
                   />
-                  <Label htmlFor="remember" className="text-sm text-gray-700">
+                  <Label htmlFor="remember" className="text-sm text-foreground">
                     Remember me
                   </Label>
                 </div>
@@ -253,16 +261,16 @@ export default function LoginPage() {
 
                 {/* Forgot Password Link */}
                 <div className="text-center">
-                  <button className="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+                  <button className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     Forgot password?
                   </button>
                 </div>
 
                 {/* Register Link */}
-                <div className="text-center text-sm text-gray-600">
+                <div className="text-center text-sm text-muted-foreground">
                   {"Don't have an account? "}
                   <button
-                    className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                    className="text-primary hover:underline font-medium transition-colors"
                     onClick={() => setIsRegisterModalOpen(true)}
                   >
                     Register here
@@ -271,74 +279,68 @@ export default function LoginPage() {
 
                 {/* Registration Modal */}
                 {isRegisterModalOpen && (
-                  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
-                    <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-8 relative">
+                  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs">
+                    <div className="bg-card text-card-foreground border border-border rounded-xl shadow-xl w-full max-w-md p-8 relative">
                       <button
-                        className="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+                        className="absolute top-3 right-3 text-muted-foreground hover:text-foreground text-xl leading-none"
                         onClick={() => setIsRegisterModalOpen(false)}
                       >
                         &times;
                       </button>
-                      <h2 className="text-2xl font-bold mb-4 text-gray-900">Student Registration</h2>
+                      <h2 className="text-2xl font-bold mb-4 text-foreground">Student Registration</h2>
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Name</label>
-                          <input
+                          <Label className="block text-sm font-medium text-foreground mb-1">Name</Label>
+                          <Input
                             type="text"
                             name="name"
                             value={registerForm.name}
                             onChange={handleRegisterInputChange}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Username</label>
-                          <input
+                          <Label className="block text-sm font-medium text-foreground mb-1">Username</Label>
+                          <Input
                             type="text"
                             name="username"
                             value={registerForm.username}
                             onChange={handleRegisterInputChange}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Password</label>
-                          <input
+                          <Label className="block text-sm font-medium text-foreground mb-1">Password</Label>
+                          <Input
                             type="password"
                             name="password"
                             value={registerForm.password}
                             onChange={handleRegisterInputChange}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Email</label>
-                          <input
+                          <Label className="block text-sm font-medium text-foreground mb-1">Email</Label>
+                          <Input
                             type="email"
                             name="email"
                             value={registerForm.email}
                             onChange={handleRegisterInputChange}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Course</label>
-                          <input
+                          <Label className="block text-sm font-medium text-foreground mb-1">Course</Label>
+                          <Input
                             type="text"
                             name="course"
                             value={registerForm.course}
                             onChange={handleRegisterInputChange}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Semester</label>
-                          <input
+                          <Label className="block text-sm font-medium text-foreground mb-1">Semester</Label>
+                          <Input
                             type="text"
                             name="semester"
                             value={registerForm.semester}
                             onChange={handleRegisterInputChange}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                         </div>
                         <Button

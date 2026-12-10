@@ -144,12 +144,12 @@ function PhotoCapture({ studentId, onPhotosCapture, mode = "training" }: PhotoCa
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Camera Feed */}
-          <div className="relative bg-gray-100 rounded-lg overflow-hidden">
+          <div className="relative bg-muted rounded-lg overflow-hidden">
             <video ref={videoRef} className="w-full h-80 object-cover" autoPlay muted playsInline />
             <canvas ref={canvasRef} className="hidden" />
 
             {!isStreaming && capturedPhotos.length < angles.length && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gray-200">
+              <div className="absolute inset-0 flex items-center justify-center bg-muted">
                 <Button onClick={startCamera} size="lg">
                   <Camera className="h-5 w-5 mr-2" />
                   Start Camera
@@ -219,10 +219,10 @@ function PhotoCapture({ studentId, onPhotosCapture, mode = "training" }: PhotoCa
                 key={index}
                 className={`p-2 rounded-lg text-center text-xs ${
                   index < capturedPhotos.length
-                    ? "bg-green-100 text-green-800"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                     : index === currentAngle
-                      ? "bg-blue-100 text-blue-800"
-                      : "bg-gray-100 text-gray-600"
+                      ? "bg-blue-500/15 text-blue-700 dark:text-blue-300"
+                      : "bg-muted text-muted-foreground"
                 }`}
               >
                 {index < capturedPhotos.length ? (
@@ -238,7 +238,7 @@ function PhotoCapture({ studentId, onPhotosCapture, mode = "training" }: PhotoCa
           {/* Captured Photos Preview */}
           {capturedPhotos.length > 0 && (
             <div className="space-y-2">
-              <h4 className="font-medium text-gray-900">Captured Photos ({capturedPhotos.length})</h4>
+              <h4 className="font-medium text-foreground">Captured Photos ({capturedPhotos.length})</h4>
               <div className="grid grid-cols-5 gap-2">
                 {capturedPhotos.map((photo, index) => (
                   <div key={index} className="relative">

@@ -285,17 +285,17 @@ export default function AttendancePage() {
   // (removed non-functional Generate Sheet button and handler)
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-background text-foreground flex">
       {/* Sidebar */}
-      <div className="w-64 bg-white shadow-sm border-r">
+      <div className="w-64 bg-sidebar text-sidebar-foreground shadow-sm border-r border-sidebar-border">
         <div className="p-6">
-          <h1 className="text-2xl font-bold text-gray-900">Attendify</h1>
+          <h1 className="text-2xl font-bold text-foreground">Attendify</h1>
         </div>
 
         <nav className="px-4 space-y-1">
           {/* ANALYSE Section */}
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">ANALYSE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">ANALYSE</p>
             {sidebarItems.map((item) => {
               const Icon = item.icon
               return (
@@ -304,8 +304,8 @@ export default function AttendancePage() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeNav === item.id
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -317,7 +317,7 @@ export default function AttendancePage() {
 
           {/* MANAGE Section */}
           <div className="mb-6">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">MANAGE</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">MANAGE</p>
             {manageItems.map((item) => {
               const Icon = item.icon
               return (
@@ -326,8 +326,8 @@ export default function AttendancePage() {
                   onClick={() => handleNavigation(item)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeNav === item.id
-                      ? "bg-blue-50 text-blue-700 border-r-2 border-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-primary/10 text-primary border-r-2 border-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" />
@@ -339,10 +339,10 @@ export default function AttendancePage() {
 
           {/* CHAL CHLA NIKAL Section */}
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">CHAL CHLA NIKAL</p>
             <button
               onClick={handleLogout}
-              className="w-full flex items-center px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors"
+              className="w-full flex items-center px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
             >
               <LogOut className="mr-3 h-5 w-5" />
               Logout
@@ -354,12 +354,12 @@ export default function AttendancePage() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
         {/* Header */}
-        <header className="bg-white shadow-sm border-b px-6 py-4">
+        <header className="bg-card text-card-foreground shadow-sm border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input placeholder="Search" className="pl-10 w-80 bg-gray-50 border-gray-200" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                <Input placeholder="Search" className="pl-10 w-80 bg-muted/60 border-border" />
               </div>
             </div>
 
@@ -375,42 +375,42 @@ export default function AttendancePage() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-80 p-2">
-                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 mb-1">
+                  <div className="flex items-center justify-between px-2 py-1.5 border-b border-border mb-1">
                     <span className="font-semibold text-sm">Notifications</span>
                     <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all as read</span>
                   </div>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">New teacher created</span>
-                      <span className="text-[10px] text-gray-400">32 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">New teacher created</span>
+                      <span className="text-[10px] text-muted-foreground">32 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">A new teacher account was successfully registered.</span>
+                    <span className="text-xs text-muted-foreground font-normal">A new teacher account was successfully registered.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Student attendance updated</span>
-                      <span className="text-[10px] text-gray-400">56 min ago</span>
+                      <span className="text-xs font-semibold text-foreground">Student attendance updated</span>
+                      <span className="text-[10px] text-muted-foreground">56 min ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Attendance records for BIT class have been updated.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Attendance records for BIT class have been updated.</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex flex-col items-start gap-1 p-2">
                     <div className="flex justify-between w-full">
-                      <span className="text-xs font-semibold text-gray-900">Absence processed</span>
-                      <span className="text-[10px] text-gray-400">2 hrs ago</span>
+                      <span className="text-xs font-semibold text-foreground">Absence processed</span>
+                      <span className="text-[10px] text-muted-foreground">2 hrs ago</span>
                     </div>
-                    <span className="text-xs text-gray-500 font-normal">Substitute teacher auto-assigned for Leave Request.</span>
+                    <span className="text-xs text-muted-foreground font-normal">Substitute teacher auto-assigned for Leave Request.</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-50">
-                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-gray-600" />
+                  <Button variant="ghost" className="flex items-center space-x-2 hover:bg-muted/50">
+                    <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-muted-foreground" />
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Peterpan</span>
-                    <ChevronDown className="h-4 w-4 text-gray-500" />
+                    <span className="text-sm font-medium text-foreground">Peterpan</span>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
@@ -430,17 +430,17 @@ export default function AttendancePage() {
             <h2 className="text-3xl font-bold text-blue-600 mb-2">
               {activeNav === "absence" ? "Absence Analysis" : "Attendance Analysis"}
             </h2>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-muted-foreground">
               <span>Track</span> <span className="mx-2">/</span> <span>Attendance</span> <span className="mx-2">/</span>{" "}
               <span>{activeNav === "absence" ? "Absence sheet" : "Attendance sheet"}</span>
             </div>
           </div>
 
-          <Card className="bg-white mb-6">
+          <Card className="bg-card mb-6">
             <CardContent className="p-6">
               <div className="flex items-center gap-4">
                 <div className="flex flex-col">
-                  <label className="text-sm font-medium text-gray-700 mb-2">Subject</label>
+                  <label className="text-sm font-medium text-foreground mb-2">Subject</label>
                   <Select value={selectedSubject} onValueChange={setSelectedSubject}>
                     <SelectTrigger className="w-48">
                       <SelectValue />
@@ -456,7 +456,7 @@ export default function AttendancePage() {
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="text-sm font-medium text-gray-700 mb-2">Course</label>
+                  <label className="text-sm font-medium text-foreground mb-2">Course</label>
                   <Select value={selectedCourse} onValueChange={setSelectedCourse}>
                     <SelectTrigger className="w-32">
                       <SelectValue />
@@ -472,7 +472,7 @@ export default function AttendancePage() {
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="text-sm font-medium text-gray-700 mb-2">Section</label>
+                  <label className="text-sm font-medium text-foreground mb-2">Section</label>
                   <Select value={selectedSection} onValueChange={setSelectedSection}>
                     <SelectTrigger className="w-24">
                       <SelectValue />
@@ -488,7 +488,7 @@ export default function AttendancePage() {
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="text-sm font-medium text-gray-700 mb-2">Date</label>
+                  <label className="text-sm font-medium text-foreground mb-2">Date</label>
                   <Select value={selectedDate} onValueChange={setSelectedDate}>
                     <SelectTrigger className="w-36">
                       <SelectValue />
@@ -513,9 +513,9 @@ export default function AttendancePage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white">
+          <Card className="bg-card">
             <CardHeader>
-              <CardTitle className="text-lg font-semibold text-gray-900">
+              <CardTitle className="text-lg font-semibold text-foreground">
                 Subject Report {selectedCourse !== "All" && `- ${selectedCourse} Students`}
               </CardTitle>
             </CardHeader>
@@ -523,24 +523,24 @@ export default function AttendancePage() {
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">#</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Student name</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Course</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Semester</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Total Present Day</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Total Absence Day</th>
+                    <tr className="border-b border-border">
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">#</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Student name</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Course</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Semester</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Total Present Day</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Total Absence Day</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredStudents.map((student, index) => (
-                      <tr key={student.id} className="border-b border-gray-100">
-                        <td className="py-3 px-4 text-sm text-gray-900">{index + 1}</td>
-                        <td className="py-3 px-4 text-sm text-gray-900">{student.name}</td>
-                        <td className="py-3 px-4 text-sm text-gray-900">{student.course || "N/A"}</td>
-                        <td className="py-3 px-4 text-sm text-gray-900">{student.semester || "First"}</td>
-                        <td className="py-3 px-4 text-sm text-gray-900">{student.totalPresentDay || 0}</td>
-                        <td className="py-3 px-4 text-sm text-gray-900">{student.totalAbsenceDay || 0}</td>
+                      <tr key={student.id} className="border-b border-border">
+                        <td className="py-3 px-4 text-sm text-foreground">{index + 1}</td>
+                        <td className="py-3 px-4 text-sm text-foreground">{student.name}</td>
+                        <td className="py-3 px-4 text-sm text-foreground">{student.course || "N/A"}</td>
+                        <td className="py-3 px-4 text-sm text-foreground">{student.semester || "First"}</td>
+                        <td className="py-3 px-4 text-sm text-foreground">{student.totalPresentDay || 0}</td>
+                        <td className="py-3 px-4 text-sm text-foreground">{student.totalAbsenceDay || 0}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -552,7 +552,7 @@ export default function AttendancePage() {
           {/* Analytics Sections */}
           {activeNav === "absence" ? (
             <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Absence by Day</CardTitle>
                 </CardHeader>
@@ -571,7 +571,7 @@ export default function AttendancePage() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Absence by Subject (Top)</CardTitle>
                 </CardHeader>
@@ -591,7 +591,7 @@ export default function AttendancePage() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Absence by Time-slot</CardTitle>
                 </CardHeader>
@@ -609,7 +609,7 @@ export default function AttendancePage() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Forecast: Next 7 days absence</CardTitle>
                 </CardHeader>
@@ -624,7 +624,7 @@ export default function AttendancePage() {
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="mt-4 text-sm text-gray-700">
+                  <div className="mt-4 text-sm text-foreground">
                     {prescriptiveSuggestions().suggestions.map((s, i) => (
                       <div key={i} className="mb-2">• {s}</div>
                     ))}
@@ -634,7 +634,7 @@ export default function AttendancePage() {
             </div>
           ) : (
             <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Presence by Day</CardTitle>
                 </CardHeader>
@@ -653,7 +653,7 @@ export default function AttendancePage() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Presence by Subject (Top)</CardTitle>
                 </CardHeader>
@@ -673,7 +673,7 @@ export default function AttendancePage() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Presence by Time-slot</CardTitle>
                 </CardHeader>
@@ -691,7 +691,7 @@ export default function AttendancePage() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Forecast: Next 7 days presence</CardTitle>
                 </CardHeader>
@@ -706,7 +706,7 @@ export default function AttendancePage() {
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="mt-4 text-sm text-gray-700">
+                  <div className="mt-4 text-sm text-foreground">
                     {prescriptiveSuggestionsPresence().suggestions.map((s, i) => (
                       <div key={i} className="mb-2">• {s}</div>
                     ))}
